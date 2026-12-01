@@ -1,24 +1,12 @@
 import pool from "../config/db.js";
 
-// const createCustomer = async (full_name, phone) => {
-//   const result = await pool.query(
-//     `
-//     INSERT INTO customers (full_name, phone)
-//     VALUES ($1, $2)
-//     RETURNING *`,
-//     [full_name, phone],
-//   );
-
-//   return result.rows[0]
-// };
-
-const createCustomer = async (full_name, phone) => {
+const createCustomer = async (fullName, phone) => {
   const result = await pool.query(
     `
-    INERT INTO customers (full_name, phone)
+    INSERT INTO customers (full_name, phone)
     VALUES ($1, $2)
-    RETURNING * `,
-    [full_name, phone],
+    RETURNING *`,
+    [fullName, phone],
   );
 
   return result.rows[0];
@@ -36,7 +24,7 @@ const getCustomerById = async (customerId) => {
     `
     SELECT * FROM customers
     WHERE id = $1
-    RETURNING * `,
+    `,
     [customerId],
   );
 
@@ -44,7 +32,7 @@ const getCustomerById = async (customerId) => {
 };
 
 const updateCustomer = async (customerId, phone) => {
-  const result = pool.query(
+  const result = await pool.query(
     `
     UPDATE customers
     SET phone = $1
@@ -53,7 +41,7 @@ const updateCustomer = async (customerId, phone) => {
     [phone, customerId],
   );
 
-  return (await result).rows[0] || null;
+  return result.rows[0] || null;
 };
 
 export { createCustomer, getCustomers, getCustomerById, updateCustomer };
