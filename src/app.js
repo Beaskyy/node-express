@@ -2,6 +2,7 @@ import express from "express";
 import orderRoute from "./routes/order.route.js";
 import errorHandler from "./middleware/ErrorHandler.js";
 import notFound from "./middleware/NotFound.js";
+import customerRoute from "./routes/customer.route.js";
 
 const app = express();
 
@@ -12,6 +13,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/orders", orderRoute);
+app.use("/api/customers", customerRoute)
 
 app.use(notFound);
 
