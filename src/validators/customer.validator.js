@@ -4,7 +4,7 @@ export const createCustomerSchema = z
   .object({
     fullName: z.string().trim().min(1, "Fullname is required"),
     phone: z.string().trim().min(7, "Phone should be at least 7 characters"),
-    email: z.string().email().optional(),
+    email: z.email().optional(),
   })
   .strict();
 
@@ -20,6 +20,6 @@ export const updateCustomerSchema = z
 
 export const paramsSchema = z
   .object({
-    id: z.string().uuid("Invalid customer ID"),
+    id: z.uuid("Invalid customer ID"),
   })
   .strict();
