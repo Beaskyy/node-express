@@ -13,7 +13,7 @@ const validate = (schema) => {
       });
     }
 
-    req.body = result.data
+    req.body = result.data;
 
     next();
   };
