@@ -46,7 +46,7 @@ const getCustomerController = async (req, res) => {
 
 const updateCustomerController = async (req, res) => {
   const { id } = req.params;
-  const { phone } = req.body
+  const { phone } = req.body;
 
   const customer = await updateCustomer(id, phone);
 
