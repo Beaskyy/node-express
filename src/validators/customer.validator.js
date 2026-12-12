@@ -29,3 +29,4 @@ export const paramsSchema = z
     id: z.uuid("Invalid customer ID"),
   })
   .strict();
+
