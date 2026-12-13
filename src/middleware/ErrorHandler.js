@@ -25,8 +25,8 @@ const errorHandler = (err, req, res, next) => {
   const pgError = postgresErrors[err.code];
 
   const statusCode =
-    pgError?.statusCode ??
-    (err.isOperational ? err.message : "Something went wrong");
+  pgError?.statusCode ??
+  (err.isOperational ? err.statusCode : 500);
 
   const message =
     pgError?.message ??
