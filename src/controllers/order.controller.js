@@ -8,15 +8,15 @@ import createOrderService, {
 import AppError from "../utils/AppError.js";
 
 // Create orders
-export const createOrder = async (req, res) => {
-  const newOrder = await createOrderService(req.body);
+// export const createOrder = async (req, res) => {
+//   const newOrder = await createOrderService(req.body);
 
-  return res.status(201).json({
-    success: true,
-    message: "New order created successfully",
-    data: newOrder,
-  });
-};
+//   return res.status(201).json({
+//     success: true,
+//     message: "New order created successfully",
+//     data: newOrder,
+//   });
+// };
 
 // // Get orders
 // export const getOrders = async (req, res) => {
